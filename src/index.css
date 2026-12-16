@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+/* Neutral by design: ink on plain surfaces. Colour is reserved for meaning (done / attention / delete). */
+:root {
+  color-scheme: light;
+  --bg: #f3f3f3;
+  --surface: #ffffff;
+  --surface-2: #efefef;
+  --raised: #ffffff;
+  --line: #dcdcdc;
+  --ink: #161616;
+  --muted: #5c5c5c;
+  --faint: #6f6f6f;
+  --accent: #161616;
+  --accent-ink: #ffffff;
+  --good: #1d7340;
+  --warn: #8a5800;
+  --bad: #bd2c20;
+  --info: #5c5c5c;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #151515;
+    --surface: #212121;
+    --surface-2: #2e2e2e;
+  --raised: #474747;
+    --line: #3b3b3b;
+    --ink: #f3f3f3;
+    --muted: #b0b0b0;
+    --faint: #9a9a9a;
+    --accent: #f3f3f3;
+    --accent-ink: #151515;
+    --good: #78cf92;
+    --warn: #e3b465;
+    --bad: #f28b7f;
+    --info: #b0b0b0;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #151515;
+  --surface: #212121;
+  --surface-2: #2e2e2e;
+  --raised: #474747;
+  --line: #3b3b3b;
+  --ink: #f3f3f3;
+  --muted: #b0b0b0;
+  --faint: #9a9a9a;
+  --accent: #f3f3f3;
+  --accent-ink: #151515;
+  --good: #78cf92;
+  --warn: #e3b465;
+  --bad: #f28b7f;
+  --info: #b0b0b0;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-good: var(--good);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-info: var(--info);
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overscroll-behavior-y: none;
+}
+
+body {
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  /* long words, links and food names wrap instead of crossing an edge */
+  overflow-wrap: anywhere;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+button {
+  overflow-wrap: break-word;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+input[type="checkbox"] {
+  accent-color: var(--ink);
+  width: 1.125rem;
+  height: 1.125rem;
+  flex-shrink: 0;
+}
+
+/* numbers line up in tables and steppers */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+input,
+select,
+textarea {
+  font-size: 16px; /* stops iOS zooming on focus */
+  min-width: 0;
+}
+
+select {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 2rem !important;
+  text-overflow: ellipsis;
+}
+
+.safe-top {
+  padding-top: max(env(safe-area-inset-top), 0.75rem);
+}
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.md h2 {
+  font-weight: 600;
+  font-size: 1rem;
+  margin: 1rem 0 0.35rem;
+}
+.md > :first-child {
+  margin-top: 0;
+}
+.md p,
+.md li {
+  line-height: 1.5;
+}
+.md p + p {
+  margin-top: 0.6rem;
+}
+.md ol {
+  list-style: decimal;
+  padding-left: 1.25rem;
+}
+.md ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+.md strong {
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@keyframes slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
